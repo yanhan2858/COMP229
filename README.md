@@ -1,39 +1,64 @@
-# COMP229 — Jenny Ed
+# CloudNova VPS Marketplace — COMP229 Assignment 3
 
-Assignment 2, the React portfolio, is in `react-portfolio`. See `react-portfolio/README.md`.
+Online Market Application built with **Node.js, Express REST APIs & MongoDB (Mongoose ODM)**.
+Theme: a VPS hosting provider marketplace selling Linux / Windows / Cloud VPS plans.
 
-# COMP229 Assignment 1 — Jenny Ed
+## Tech stack
+- Node.js v22 (portable), Express 4, Mongoose 8, CORS, EJS
+- MongoDB 8.0.4 (portable server) + mongosh 2.5.2
 
-Student ID: 2024110651
+## MongoDB setup
+- Database name: **Marketplace**
+- Connection string (URI): `mongodb://127.0.0.1:27017/Marketplace`
+- Collections:
+  - `product` — fields: `name` (string), `description` (string), `price` (number), `quantity` (number), `category` (string)
+  - `categories` — field: `name` (string); seeded with *Linux VPS*, *Windows VPS*, *Cloud VPS*
 
-This folder is a personal portfolio. The pages to open are plain HTML. Start at **Page/home.html**.
+Create the database and collections (see `data/create_marketplace.js`):
 
-## Open the site
+```
+mongosh --file data/create_marketplace.js
+```
 
-From this folder, open `Page/home.html` in a browser, or start Live Server on this folder and go to:
+## Run the app
 
-`Page/home.html`
+```
+npm install
+npm start          # starts the Express server on http://localhost:3000
+```
 
-The other pages are linked from the navigation bar.
+## REST API endpoints
 
-| Page | File |
-| --- | --- |
-| Home | `Page/home.html` |
-| About | `studentweb/about.html` |
-| Projects | `Page/projects.html` |
-| Contact | `Page/contact.html` |
-| Services | Opens https://liyigarden.xyz |
+| Method | Route                | Description            |
+|--------|----------------------|------------------------|
+| GET    | /api/products        | Get all products       |
+| GET    | /api/products/:id    | Get one product        |
+| POST   | /api/products        | Create a product       |
+| PUT    | /api/products/:id    | Update a product       |
+| DELETE | /api/products/:id    | Delete a product       |
+| GET    | /api/categories      | Get all categories     |
+| GET    | /api/categories/:id  | Get one category       |
+| POST   | /api/categories      | Create a category      |
+| PUT    | /api/categories/:id  | Update a category      |
+| DELETE | /api/categories/:id  | Delete a category      |
 
-The contact form keeps what you type in the browser, then returns to the home page. It does not send email.
+## EJS view
+`GET /products` renders `views/products.ejs` — a web page listing **all products** from the Marketplace database.
 
-## Express
+## Project structure
 
-The same pages are also available through Express. Install Node.js, then in this folder run `npm install` and `npm start`. Open http://localhost:3000
-
-| Page | Address |
-| --- | --- |
-| Home | http://localhost:3000/ |
-| About | http://localhost:3000/about |
-| Projects | http://localhost:3000/projects |
-| Contact | http://localhost:3000/contact |
-| Services | https://liyigarden.xyz |
+```
+Marketplace-VPS/
+├── server.js                  # Express web server entry point
+├── config/db.js               # MongoDB connection configuration
+├── models/product.js          # Mongoose product model
+├── models/category.js         # Mongoose category model
+├── controllers/productController.js
+├── controllers/categoryController.js
+├── routes/productRoutes.js
+├── routes/categoryRoutes.js
+├── views/products.ejs         # EJS page: get all products
+├── data/create_marketplace.js # MongoDB shell setup script
+├── data/seed.js               # Node seed script
+└── screenshots/               # Evidence snapshots for the Word doc
+```
