@@ -1,0 +1,34 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>REST API tests (curl) against http://localhost:3000</title>
+<style>
+body{margin:0;background:#0c0c0c;font-family:Consolas,'Courier New',monospace;}
+.win{margin:12px;border:1px solid #444;border-radius:6px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.6);}
+.bar{background:#1f1f1f;color:#ccc;padding:8px 14px;font-size:13px;border-bottom:1px solid #333;}
+.bar b{color:#fff;}
+.body{background:#0c0c0c;color:#cccccc;padding:16px 18px;font-size:13px;line-height:1.45;white-space:pre-wrap;word-break:break-word;}
+.prompt{color:#6ecb63;}
+.hdr{color:#9cdcfe;}
+</style></head><body><div class="win"><div class="bar"><b>Administrator: Command Prompt</b> - REST API tests (curl) against http://localhost:3000</div>
+<div class="body"><span class="hdr">Testing REST APIs of the CloudNova VPS Marketplace (Express + MongoDB)</span>
+<span class="prompt">D:\COMP229_Assignment3_VPS_Marketplace\Marketplace-VPS> curl http://localhost:3000/api/products ...</span>
+=== 1. GET /api/products (Get All Products) ===
+{"success":true,"count":7,"data":[{"_id":"6b1d5100efce825e5950eb6a","name":"Starter VPS 1GB","description":"1 vCPU, 1GB RAM, 25GB NVMe SSD, 1TB bandwidth - ideal for small websites and blogs.","price":4.99,"quantity":120,"category":"Linux VPS"},{"_id":"6b1d5100efce825e5950eb6b","name":"Basic VPS 2GB","description":"1 vCPU, 2GB RAM, 50GB NVMe SSD, 2TB bandwidth - great for personal projects.","price":8.99,"quantity":85,"category":"Linux VPS"},{"_id":"6b1d5100efce825e5950eb6c","name":"Business VPS 4GB","description":"2 vCPU, 4GB RAM, 80GB NVMe SSD, 3TB bandwidth - for growing business apps.","price":16.99,"quantity":60,"category":"Linux VPS"},{"_id":"6b1d5100efce825e5950eb6d","name":"Windows VPS 4GB","description":"2 vCPU, 4GB RAM, 100GB SSD, Windows Server 2022 license included.","price":24.99,"quantity":40,"category":"Windows VPS"},{"_id":"6b1d5100efce825e5950eb6e","name":"Windows VPS 8G
+
+=== 2. GET /api/products/:id (Get Single Product) ===
+{"success":true,"data":{"_id":"6b1d5100efce825e5950eb6a","name":"Starter VPS 1GB","description":"1 vCPU, 1GB RAM, 25GB NVMe SSD, 1TB bandwidth - ideal for small websites and blogs.","price":4.99,"quantity":120,"category":"Linux VPS"}}
+
+=== 3. POST /api/products (Create Product) ===
+{"success":true,"data":{"name":"Managed VPS 32GB","description":"8 vCPU, 32GB RAM, 500GB NVMe SSD, managed support 24/7.","price":99.99,"quantity":10,"category":"Cloud VPS","_id":"6b1d51c3802edf1e59335f73","createdAt":"2026-12-12T13:53:07.192Z","updatedAt":"2026-12-12T13:53:07.192Z","__v":0}}
+
+=== 4. PUT /api/products/:id (Update Product - change price to 89.99) ===
+{"success":true,"data":{"_id":"6b1d51c3802edf1e59335f73","name":"Managed VPS 32GB","description":"8 vCPU, 32GB RAM, 500GB NVMe SSD, managed support 24/7.","price":89.99,"quantity":10,"category":"Cloud VPS","createdAt":"2026-12-12T13:53:07.192Z","updatedAt":"2026-12-12T13:53:07.435Z","__v":0}}
+
+=== 5. DELETE /api/products/:id (Delete Product) ===
+{"success":true,"message":"Product removed","data":{}}
+
+=== 6. GET /api/categories (Get All Categories) ===
+{"success":true,"count":3,"data":[{"_id":"6b1d5100efce825e5950eb67","name":"Linux VPS"},{"_id":"6b1d5100efce825e5950eb68","name":"Windows VPS"},{"_id":"6b1d5100efce825e5950eb69","name":"Cloud VPS"}]}
+
+=== 7. GET /products (EJS page) - HTTP status ===
+200
+
+<span class="prompt">D:\COMP229_Assignment3_VPS_Marketplace\Marketplace-VPS></span></div></div></body></html>

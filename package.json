@@ -1,0 +1,25 @@
+{
+  "name": "marketplace-vps",
+  "version": "1.0.0",
+  "description": "COMP229 Assignment 3 - Online Market Application for a VPS Hosting Marketplace (Node.js, Express REST APIs & MongoDB)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node data/seed.js"
+  },
+  "keywords": [
+    "marketplace",
+    "vps",
+    "express",
+    "mongodb",
+    "rest-api"
+  ],
+  "author": "COMP229 Student",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5"
+  }
+}

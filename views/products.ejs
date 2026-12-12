@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudNova VPS Marketplace - All Products</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; color: #333; }
+    header { background: #1a2b4c; color: #fff; padding: 24px 40px; }
+    header h1 { font-size: 26px; }
+    header p { color: #9db2d8; margin-top: 4px; }
+    .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+    h2 { margin-bottom: 16px; color: #1a2b4c; }
+    table { width: 100%; border-collapse: collapse; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+    th { background: #2e86de; color: #fff; padding: 12px; text-align: left; }
+    td { padding: 12px; border-bottom: 1px solid #e6e9ef; }
+    tr:hover td { background: #f0f6ff; }
+    .badge { background: #e8f0fe; color: #2e5db3; padding: 3px 10px; border-radius: 12px; font-size: 13px; }
+    .price { color: #1e8e3e; font-weight: bold; }
+    footer { text-align: center; padding: 20px; color: #888; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CloudNova VPS Marketplace</h1>
+    <p>COMP229 Assignment 3 &mdash; Get All Products (EJS view rendering data from MongoDB)</p>
+  </header>
+  <div class="container">
+    <h2>All Products (<%= products.length %>)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Price (USD/mo)</th>
+          <th>Quantity</th>
+          <th>Category</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (products.length === 0) { %>
+          <tr><td colspan="6">No products found in the Marketplace database.</td></tr>
+        <% } %>
+        <% products.forEach(function(product, index) { %>
+          <tr>
+            <td><%= index + 1 %></td>
+            <td><%= product.name %></td>
+            <td><%= product.description %></td>
+            <td class="price">$<%= product.price %></td>
+            <td><%= product.quantity %></td>
+            <td><span class="badge"><%= product.category %></span></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+  <footer>CloudNova VPS Marketplace &copy; 2026 &mdash; Node.js + Express + MongoDB (Mongoose ODM)</footer>
+</body>
+</html>
